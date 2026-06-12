@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Design Basics → Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress"><div class="progress-fill"></div></div>
+
+<nav class="dotnav" aria-label="ページ内ナビゲーション">
+  <a href="#top" data-label="TOP"></a>
+  <a href="#rule3" data-label="3-SECOND RULE"></a>
+  <a href="#ch1" data-label="01 LAYOUT"></a>
+  <a href="#ch2" data-label="02 COLOR"></a>
+  <a href="#ch3" data-label="03 TYPOGRAPHY"></a>
+  <a href="#ch4" data-label="04 IMAGERY"></a>
+  <a href="#ch5" data-label="05 NAV &amp; CTA"></a>
+  <a href="#ch6" data-label="06 MOBILE"></a>
+  <a href="#ch7" data-label="07 PRO FINISHING"></a>
+  <a href="#end" data-label="GOD IS IN THE DETAILS"></a>
+</nav>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="slide hero" id="top" data-accent="orange" data-screen-label="Hero">
+  <span class="fcoin coin lg c-or" style="top:8%;left:8%;">Aa</span>
+  <span class="fcoin coin c-bl" style="top:6%;left:50%;transform:translateX(-50%);">Tt</span>
+  <span class="fcoin coin lg c-tl" style="top:9%;right:8%;">▦</span>
+  <h1 class="display rv"><span class="c-or">W</span>EB <span class="c-bl">D</span>ESIGN <span class="c-tl">B</span>ASICS → <span class="c-or">P</span>RO</h1>
+  <p class="sub rv">デザインは、原則と微調整の積み重ね</p>
+  <p class="lede rv">プロのデザイナーは感覚だけでなく理論に沿って判断し、最後にカーニング・視覚調整・影の設計などの微調整で仕上げる。本資料はその両方を、ノーコード制作で使える形に翻訳して解説する。</p>
+  <div class="pagerdots rv">
+    <i style="background:var(--or)"></i><i style="background:var(--bl)"></i><i style="background:var(--tl)"></i><i style="background:#aeb6c4"></i>
+  </div>
+</section>
+
+<!-- ============ TODAY'S TOPICS ============ -->
+<section class="slide" data-accent="orange" data-screen-label="Today's Topics">
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">T</span>ODAY&#8217;S <span class="c-bl">T</span>OPIC<span class="c-pu">S</span></h2>
+    <p class="sub rv">6つの基礎章＋プロの仕上げ章</p>
+  </div>
+  <div class="grid3" style="margin-top:52px;">
+    <a class="topic-card rv" href="#ch1"><span class="tnum c-or">01</span><div class="tglyph c-or">▦</div><h3>レイアウトと余白</h3><p>レイアウトの型・余白・視線誘導・グリッド</p></a>
+    <a class="topic-card rv" href="#ch2"><span class="tnum c-yl">02</span><div class="tglyph c-yl">◑</div><h3>配色</h3><p>60-30-10ルール・コントラスト比</p></a>
+    <a class="topic-card rv" href="#ch3"><span class="tnum c-tl">03</span><div class="tglyph c-tl">Aa</div><h3>タイポグラフィ</h3><p>タイプスケール・行間・ジャンプ率</p></a>
+    <a class="topic-card rv" href="#ch4"><span class="tnum c-bl">04</span><div class="tglyph c-bl">◰</div><h3>写真とビジュアル</h3><p>トンマナ・素材の選び方・構図</p></a>
+    <a class="topic-card rv" href="#ch5"><span class="tnum c-rb">05</span><div class="tglyph c-rb">→</div><h3>ナビゲーションとCTA</h3><p>ヒックの法則・アフォーダンス</p></a>
+    <a class="topic-card rv" href="#ch6"><span class="tnum c-pk">06</span><div class="tglyph c-pk">▯</div><h3>モバイル対応</h3><p>レスポンシブ・タップターゲット</p></a>
+  </div>
+  <div class="grid3" style="grid-template-columns:1fr;max-width:640px;margin:44px auto 0;">
+    <a class="topic-card rv" href="#ch7"><span class="tnum c-pu">07</span><div class="tglyph c-pu">✓</div><h3><span class="c-pu" style="font-family:'Oswald',sans-serif;letter-spacing:.1em;">PRO FINISHING</span> — 微調整の技術</h3><p>カーニング・1文字単位のサイズ調整・視覚調整・影と角丸の設計・モーション</p></a>
+  </div>
+</section>
+
+<!-- ============ THE 3-SECOND RULE ============ -->
+<section class="slide" id="rule3" data-accent="orange" data-screen-label="3-Second Rule">
+  <span class="coin corner cl c-or">3s</span>
+  <span class="coin corner cr c-tl">◉</span>
+  <div class="shead">
+    <h2 class="display rv">THE <span class="c-or">3</span>-SECOND RULE</h2>
+    <p class="sub rv">訪問者は約3秒で「このサイトは自分に関係あるか」を判断する</p>
+    <p class="lede rv">ユーザーは最初の数秒の印象でページに留まるかを決める。判断材料は、スクロールせずに見える最初の1画面──ファーストビューである。ここに「誰に・何を提供し・次に何をしてほしいか」の3要素が揃っていないと、その先は読まれない。</p>
+  </div>
+  <div class="grid3">
+    <div class="panel icard rv"><span class="coin c-or">人</span><p><em class="hl">誰に</em><br>ターゲットが「自分のことだ」と分かる言葉</p></div>
+    <div class="panel icard rv"><span class="coin c-tl">価</span><p><em style="color:var(--tl);font-style:normal;">何を</em><br>提供価値を一文で表すキャッチコピー</p></div>
+    <div class="panel icard rv"><span class="coin c-bl">→</span><p><em class="hl2">行動</em><br>CTA（行動喚起ボタン）を1つ</p></div>
+  </div>
+  <div class="action rv"><span class="abtn">!</span><p>自分のサイトを<em class="hl">3秒</em>だけ表示して閉じ、何が記憶に残ったかを他人に聞く</p></div>
+  <ul class="chips rv"><li class="c-or" style="color:var(--or);">ファーストビュー</li><li style="color:var(--tl);">Above the fold</li><li style="color:var(--bl);">CTA</li><li>ヒーローエリア</li></ul>
+</section>
+
+<!-- FIRST VIEW DESIGN -->
+<section class="slide" data-accent="orange" data-screen-label="First View Design">
+  <span class="coin corner cl c-or">◉</span>
+  <span class="coin corner cr c-bl">Aa</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">F</span>IRST <span class="c-bl">V</span>IEW DESIGN</h2>
+    <p class="sub rv">印象的なファーストビュー：3秒で心を掴む1画面の設計図</p>
+    <p class="lede rv">印象的なファーストビューの正体は派手さではなく、削ぎ落としである。構成要素は4つ──①一目で意味が伝わるキャッチコピー（13文字前後が目安）、②世界観を決めるヒーロー画像1枚、③1つに絞ったCTA、④視線を止めない情報量。コピーと画像は「言葉で意味、画像で感情」と役割を分担させ、画像の上に文字を載せる場合はオーバーレイでコントラストを確保する。ロゴ・ナビ・コピー・CTAの4点だけで構成するくらい削ると強くなる。</p>
+  </div>
+  <div class="grid-resp">
+    <div class="panel rv">
+      <div class="mock" style="padding:0;overflow:hidden;">
+        <div style="padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+          <span class="bar dark" style="width:44px;"></span>
+          <span style="display:flex;gap:10px;align-items:center;"><span class="bar thin" style="width:28px;"></span><span class="bar thin" style="width:28px;"></span><span class="pillbtn" style="background:var(--or);width:48px;"></span></span>
+        </div>
+        <div class="photo-mock" style="border-radius:0;aspect-ratio:16/8.5;">
+          <div style="position:absolute;inset:0;background:rgba(20,24,30,.42);"></div>
+          <div style="position:absolute;left:8%;top:24%;">
+            <div style="height:14px;width:190px;border-radius:7px;background:#fff;margin-bottom:8px;"></div>
+            <div style="height:14px;width:128px;border-radius:7px;background:#fff;margin-bottom:12px;"></div>
+            <div style="height:8px;width:160px;border-radius:4px;background:rgba(255,255,255,.55);margin-bottom:16px;"></div>
+            <div class="pillbtn" style="background:var(--or);width:92px;height:22px;"></div>
+          </div>
+        </div>
+      </div>
+      <p class="panel-note">言葉で<em class="hl">意味</em>、画像で<em class="hl2">感情</em>。オーバーレイ＋余白＋CTAは1つ</p>
+    </div>
+    <div class="checklist">
+      <div class="check rv"><span class="ck">✓</span><p>キャッチコピーは<em class="hl">13文字前後</em>・結論から書く</p></div>
+      <div class="check rv"><span class="ck">✓</span><p>画像は<em class="hl">1枚に絞り</em>、文字とCTAを置ける余白がある構図を選ぶ</p></div>
+      <div class="check rv"><span class="ck">✓</span><p>CTAはファーストビュー内に<em class="hl">1つ</em>、アクセントカラーで</p></div>
+      <div class="check rv"><span class="ck">✓</span><p><em class="hl">スクロールの手がかり</em>（矢印・次セクションのチラ見せ）を残す</p></div>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn">→</span><p>ファーストビューを<em class="hl">画像・コピー・CTA</em>の3点に分解し、「無くても伝わる要素」を1つずつ削る</p></div>
+  <ul class="chips rv"><li>ヒーローイメージ</li><li>キャッチコピー</li><li>アイキャッチ</li><li>スクロールキュー</li><li>Above the fold</li></ul>
+</section>
+
+<!-- ============ CH 01 ============ -->
+<section class="slide divider" id="ch1" data-accent="orange" data-screen-label="01 Layout & Whitespace">
+  <span class="fcoin coin lg c-or" style="top:10%;left:7%;">▦</span>
+  <span class="fcoin coin sm c-ink" style="bottom:12%;left:10%;">—</span>
+  <span class="fcoin coin lg c-tl" style="bottom:10%;right:7%;">◰</span>
+  <h2 class="display rv"><span class="c-or">01</span> — <span class="c-or">L</span>AYOUT &amp; <span class="c-or">W</span>HITESPACE</h2>
+  <p class="sub rv">レイアウトと余白：情報を『配置』でデザインする</p>
+</section>
+
+<!-- LAYOUT PATTERNS -->
+<section class="slide" data-accent="orange" data-screen-label="Layout Patterns">
+  <span class="coin corner cl c-or">▦</span>
+  <span class="coin corner cr c-tl">◰</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">L</span>AYOUT <span class="c-bl">P</span>ATTERNS</h2>
+    <p class="sub rv">レイアウトの基本と決め方：ゼロから発明せず、確立された『型』から選ぶ</p>
+    <p class="lede rv">レイアウトは感覚で組むものではなく、目的に合った型を選ぶもの。代表的な型は、1列で読ませる『シングルカラム』、本文と導線を並走させる『2カラム』、一覧性の高い『カード／グリッド型』、ビジュアルで魅せる『フルスクリーン型』の4つ。選ぶ基準は見た目の好みではなく、①サイトの目的（読ませる・選ばせる・魅せる）、②コンテンツの量と種類、③スマホでの見え方の3つ。迷ったらスマホで破綻しにくいシングルカラムを基本にする。</p>
+  </div>
+  <div class="grid2x2">
+    <div class="panel rv">
+      <h3 class="tag c-or" style="font-size:16px;">シングルカラム</h3>
+      <div class="mock" style="padding:14px;">
+        <div class="bar dark" style="width:40%;margin:0 auto 10px;"></div>
+        <div class="ph" style="min-height:36px;margin-bottom:10px;"></div>
+        <div class="bar thin" style="margin-bottom:6px;"></div>
+        <div class="bar thin" style="width:78%;margin:0 auto 10px;"></div>
+        <div class="pillbtn" style="display:block;margin:0 auto;background:var(--or);"></div>
+      </div>
+      <p class="panel-note"><em class="hl">読ませる</em>：LP・記事・ストーリー。視線が一本道でCTAへ導きやすい</p>
+    </div>
+    <div class="panel rv">
+      <h3 class="tag c-bl" style="font-size:16px;">2カラム（サイドバー）</h3>
+      <div class="mock" style="display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:14px;">
+        <div><div class="bar dark" style="width:60%;margin-bottom:8px;"></div><div class="ph" style="min-height:34px;margin-bottom:8px;"></div><div class="bar thin" style="margin-bottom:5px;"></div><div class="bar thin" style="width:80%;"></div></div>
+        <div><div class="ph" style="min-height:24px;margin-bottom:8px;"></div><div class="bar thin" style="margin-bottom:5px;"></div><div class="bar thin" style="margin-bottom:5px;"></div><div class="bar thin" style="width:70%;"></div></div>
+      </div>
+      <p class="panel-note"><em class="hl2">回遊させる</em>：ブログ・メディア。本文と関連導線を並走させる</p>
+    </div>
+    <div class="panel rv">
+      <h3 class="tag c-tl" style="font-size:16px;">カード／グリッド</h3>
+      <div class="mock" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px;">
+        <div><div class="ph" style="min-height:28px;margin-bottom:5px;"></div><div class="bar thin"></div></div>
+        <div><div class="ph" style="min-height:28px;margin-bottom:5px;"></div><div class="bar thin"></div></div>
+        <div><div class="ph" style="min-height:28px;margin-bottom:5px;"></div><div class="bar thin"></div></div>
+        <div><div class="ph" style="min-height:28px;margin-bottom:5px;"></div><div class="bar thin"></div></div>
+        <div><div class="ph" style="min-height:28px;margin-bottom:5px;"></div><div class="bar thin"></div></div>
+        <div><div class="ph" style="min-height:28px;margin-bottom:5px;"></div><div class="bar thin"></div></div>
+      </div>
+      <p class="panel-note"><em style="color:var(--tl);font-style:normal;font-weight:700;">選ばせる</em>：EC・ギャラリー・実績一覧。比較と一覧性に強い</p>
+    </div>
+    <div class="panel rv">
+      <h3 class="tag c-pu" style="font-size:16px;">フルスクリーン</h3>
+      <div class="mock" style="padding:0;overflow:hidden;">
+        <div class="photo-mock" style="border-radius:0;aspect-ratio:16/7;">
+          <div style="position:absolute;inset:0;background:rgba(20,24,30,.35);"></div>
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;">
+            <div style="height:12px;width:150px;border-radius:6px;background:#fff;margin:0 auto 8px;"></div>
+            <div style="height:7px;width:110px;border-radius:4px;background:rgba(255,255,255,.6);margin:0 auto;"></div>
+          </div>
+        </div>
+      </div>
+      <p class="panel-note"><em style="color:var(--pu);font-style:normal;font-weight:700;">魅せる</em>：ブランド・採用。1枚のビジュアルで世界観を伝える</p>
+    </div>
+  </div>
+  <div class="badges rv">
+    <span class="badge">① 目的：読ませる？選ばせる？魅せる？</span>
+    <span class="badge" style="--ac:var(--bl);">② コンテンツの量と更新頻度</span>
+    <span class="badge" style="--ac:var(--tl);">③ スマホでの縦積みを想定</span>
+  </div>
+  <div class="action rv"><span class="abtn">→</span><p>型を<em class="hl">1つ選んでから</em>作り始める。迷ったら<em class="hl2">シングルカラム</em>を基本に、一覧部分だけカード型で展開する</p></div>
+  <ul class="chips rv"><li>シングルカラム</li><li>マルチカラム</li><li>カード型レイアウト</li><li>フルスクリーン型</li><li>グリッドシステム</li><li>視線誘導</li></ul>
+</section>
+
+<!-- WHITESPACE -->
+<section class="slide" data-accent="orange" data-screen-label="Whitespace">
+  <span class="coin corner cl c-or">□</span>
+  <span class="coin corner cr num c-or">5</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">W</span>HITE<span class="c-bl">S</span>PACE</h2>
+    <p class="sub rv">余白（ホワイトスペース）は「空き」ではなく能動的なデザイン要素</p>
+    <p class="lede rv">余白はホワイトスペース／ネガティブスペースと呼ばれ、要素同士の関係性を示し、視線を主役に集中させる。高級なサイトほど余白が広いのは、上質さと信頼感の知覚が高まるためである。プロは余白をマクロ（セクション間）とミクロ（行間・文字間・パディング）の2層で設計し、外側ほど広く・内側ほど狭くする入れ子構造を守る。</p>
+  </div>
+  <div class="grid-ws">
+    <div class="panel rv">
+      <h3 class="tag c-ink">BEFORE</h3>
+      <div class="mock cram">
+        <div class="ph" style="min-height:34px;"></div><div><div class="bar" style="margin-bottom:4px;"></div><div class="bar thin" style="margin-bottom:4px;"></div><div class="bar thin w" style="width:80%;"></div></div>
+        <div><div class="bar dark" style="margin-bottom:4px;"></div><div class="bar thin" style="margin-bottom:4px;"></div><div class="bar thin"></div></div><div class="ph" style="min-height:34px;"></div>
+        <div class="ph" style="min-height:26px;"></div><div class="ph" style="min-height:26px;"></div>
+        <div><div class="bar thin" style="margin-bottom:4px;"></div><div class="bar thin" style="width:70%;"></div></div><div><div class="bar thin" style="margin-bottom:4px;"></div><div class="bar thin" style="width:85%;"></div></div>
+      </div>
+      <p class="panel-note">詰め込み型：すべてが主張し、すべてが埋もれる</p>
+    </div>
+    <div class="ws-mid">
+      <div class="panel rv"><span class="coin c-bl">↕</span><p>セクション間余白 ＝ 要素間余白の<em class="hl2">2倍以上</em></p></div>
+      <div class="panel rv"><span class="coin c-tl">↔</span><p>外側余白 <em style="color:var(--tl);font-style:normal;">＞</em> 内側余白</p></div>
+    </div>
+    <div class="panel rv">
+      <h3 class="tag c-or">AFTER</h3>
+      <div class="mock airy">
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;">
+          <div class="ph" style="min-height:64px;"></div>
+          <div><div class="bar dark" style="margin-bottom:10px;width:80%;"></div><div class="bar thin" style="margin-bottom:8px;"></div><div class="pillbtn" style="margin-top:6px;"></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <div class="ph" style="min-height:30px;"></div><div class="ph" style="min-height:30px;"></div><div class="ph" style="min-height:30px;"></div>
+        </div>
+      </div>
+      <p class="panel-note"><em class="hl">余白型</em>：外側余白 ＞ 内側余白 の入れ子構造</p>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn">→</span><p>関係が<em style="color:var(--tl);font-style:normal;">近い</em>ものは狭く、<em class="hl2">遠い</em>ものは広く</p></div>
+  <ul class="chips rv"><li>ホワイトスペース</li><li>ネガティブスペース</li><li>ゲシュタルト原則</li><li>近接の法則</li><li>マクロ余白</li><li>ミクロ余白</li></ul>
+</section>
+
+<!-- EYE TRACKING -->
+<section class="slide" data-accent="orange" data-screen-label="Eye Tracking Patterns">
+  <span class="coin corner cl c-or">◉</span>
+  <span class="coin corner cr c-tl">◰</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">EYE</span> <span class="c-bl">TRACK</span>ING <span class="c-tl">PATTERNS</span></h2>
+    <p class="sub rv">視線は『Zの法則』『Fの法則』に沿って流れる</p>
+    <p class="lede rv">アイトラッキング調査では、ウェブ上の視線移動には典型的なパターンがある。画像中心のページではZの法則、テキスト中心のページではFの法則が現れる。ユーザーは全文を読まず『走査』しているため、重要な情報は視線の通り道に置く必要がある。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel rv" style="position:relative;">
+      <span class="zlabel" style="--zc:var(--or);">Z PATTERN</span>
+      <div class="mock eyewrap" style="margin-top:14px;">
+        <div class="dotmenu"><i></i><i></i><i></i></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><div class="bar dark" style="width:50px;"></div><div class="bar thin" style="width:110px;"></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:10px;">
+          <div class="ph" style="min-height:72px;"></div>
+          <div><div class="bar" style="margin-bottom:8px;"></div><div class="bar thin" style="margin-bottom:8px;"></div><div class="bar thin" style="width:70%;margin-bottom:10px;"></div><div class="pillbtn"></div></div>
+        </div>
+        <div style="margin-top:12px;"><div class="bar thin" style="margin-bottom:6px;"></div><div class="bar thin" style="width:85%;"></div></div>
+        <svg viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="8,10 92,10 12,52 92,52" fill="none" stroke="#ff6b4b" stroke-width="1.6" stroke-linejoin="round" opacity="0.85"></polyline>
+          <circle cx="8" cy="10" r="4" fill="#ff6b4b"></circle><circle cx="92" cy="10" r="4" fill="#ff6b4b"></circle>
+          <circle cx="52" cy="31" r="4" fill="#ff6b4b"></circle><circle cx="92" cy="52" r="4" fill="#ff6b4b"></circle>
+        </svg>
+      </div>
+      <p class="panel-note">トップページ向き：左上＝ロゴ、右上＝ナビ、中央＝メイン、右下＝CTA</p>
+    </div>
+    <div class="panel rv" style="position:relative;">
+      <span class="zlabel" style="--zc:var(--yl);">F PATTERN</span>
+      <div class="mock eyewrap" style="margin-top:14px;">
+        <div class="dotmenu"><i></i><i></i><i></i></div>
+        <div style="display:grid;grid-template-columns:1fr 56px;gap:10px;">
+          <div>
+            <div class="bar" style="margin-bottom:8px;"></div><div class="bar thin" style="margin-bottom:14px;"></div>
+            <div class="bar" style="width:80%;margin-bottom:8px;"></div><div class="bar thin" style="width:90%;margin-bottom:14px;"></div>
+            <div class="bar thin" style="margin-bottom:8px;width:70%;"></div><div class="bar thin" style="width:60%;"></div>
+          </div>
+          <div><div class="ph" style="min-height:34px;margin-bottom:8px;"></div><div class="ph" style="min-height:34px;"></div></div>
+        </div>
+        <svg viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="10,10 78,10" fill="none" stroke="#f5a338" stroke-width="1.8"></polyline>
+          <polyline points="10,28 62,28" fill="none" stroke="#f5a338" stroke-width="1.8"></polyline>
+          <polyline points="10,44 44,44" fill="none" stroke="#f5a338" stroke-width="1.8"></polyline>
+          <polyline points="10,10 10,56" fill="none" stroke="#f5a338" stroke-width="1.8"></polyline>
+          <circle cx="10" cy="10" r="4" fill="#f5a338"></circle><circle cx="10" cy="28" r="4" fill="#f5a338"></circle><circle cx="10" cy="44" r="4" fill="#f5a338"></circle>
+        </svg>
+      </div>
+      <p class="panel-note">記事・一覧ページ向き：冒頭2段落と各見出しに要点を凝縮する</p>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn" style="background:var(--bl);">◎</span><p><em class="hl2">CTAボタンを視線の終点へ</em>。本文は見出しだけ拾い読みしても意味が通るかで点検する</p></div>
+  <ul class="chips rv"><li style="color:var(--or);">● Zの法則</li><li style="color:var(--yl);">● Fの法則</li><li style="color:var(--bl);">● アイトラッキング</li><li style="color:var(--tl);">● スキャナビリティ</li></ul>
+</section>
+
+<!-- VISUAL HIERARCHY -->
+<section class="slide" data-accent="orange" data-screen-label="Visual Hierarchy">
+  <span class="coin corner cl c-or">◑</span>
+  <span class="coin corner cr c-tl">◰</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">V</span>ISUAL <span class="c-bl">H</span>IERARCHY</h2>
+    <p class="sub rv">視覚的階層：1セクション＝1メッセージで優先順位を見せる</p>
+    <p class="lede rv">ビジュアルヒエラルキーとは、大きさ・色・位置・余白の差によって情報の優先順位を視覚的に表現する考え方である。階層が機能していれば、読む前に何が重要かが伝わる。その前提が『1セクション＝1メッセージ』であり、1つの画面に複数の主張を入れると階層が崩壊する。</p>
+  </div>
+  <div class="numstack">
+    <div class="numrow rv"><span class="ncoin">1</span><p>セクション1：何をしている会社か（認知）</p></div>
+    <div class="numrow rv"><span class="ncoin">2</span><p>セクション2：選ばれる3つの理由（納得）</p></div>
+    <div class="numrow rv"><span class="ncoin">3</span><p>セクション3：問い合わせ導線（行動）</p></div>
+  </div>
+  <p class="rv" style="text-align:center;margin-top:26px;"><span class="badge">1セクション ＝ 1メッセージ</span></p>
+  <div class="action rv"><span class="abtn" style="background:var(--bl);">💡</span><p style="color:var(--bl);">各セクションを一文で要約し、一文にまとまらないものは分割する</p></div>
+  <ul class="chips rv"><li>ビジュアルヒエラルキー</li><li>視覚的階層</li><li>情報設計</li><li>IA</li></ul>
+</section>
+
+<!-- ALIGNMENT & GRID -->
+<section class="slide" data-accent="orange" data-screen-label="Alignment & Grid">
+  <span class="coin corner cl num c-bl">08</span>
+  <span class="coin corner cr c-bl">▦</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">A</span>LIGNMENT &amp; <span class="c-tl">G</span>RID</h2>
+    <p class="sub rv">整列とグリッド：見えない線に揃えるだけでプロの仕上がりになる</p>
+    <p class="lede rv">デザインの4大基本原則のうち、素人とプロの差が最も出るのが整列である。プロのレイアウトはグリッドシステムに沿って組まれ、左端・右端・中心線が見えない線に揃っている。左揃えと中央揃えを無秩序に混在させると整列が崩れて見える。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel rv">
+      <h3 class="tag c-ink" style="text-align:left;">BEFORE</h3>
+      <div class="mock scatter" style="padding:18px;">
+        <div class="mockrow">
+          <span class="avatar float1"></span>
+          <div style="flex:1;">
+            <div class="bar dark float1" style="width:55%;margin-bottom:8px;"></div>
+            <div class="bar thin" style="width:80%;margin-bottom:6px;"></div>
+            <div class="bar thin float2" style="width:62%;margin-bottom:12px;"></div>
+            <div class="pillbtn float2" style="background:var(--or);"></div>
+          </div>
+          <div class="ph float2" style="width:34%;min-height:74px;"></div>
+        </div>
+      </div>
+      <p class="panel-note">基準線がない ＝ 雑・不安定な印象</p>
+    </div>
+    <div class="panel rv">
+      <h3 class="tag c-or" style="text-align:left;">AFTER</h3>
+      <div class="mock gridlines" style="padding:18px;">
+        <div class="mockrow">
+          <span class="avatar"></span>
+          <div style="flex:1;">
+            <div class="bar dark" style="width:55%;margin-bottom:8px;"></div>
+            <div class="bar thin" style="width:80%;margin-bottom:6px;"></div>
+            <div class="bar thin" style="width:62%;margin-bottom:12px;"></div>
+            <div class="pillbtn" style="background:var(--or);"></div>
+          </div>
+          <div class="ph" style="width:34%;min-height:74px;"></div>
+        </div>
+      </div>
+      <p class="panel-note"><em class="hl">見えないグリッドに沿って端を揃える</em></p>
+    </div>
+  </div>
+  <div class="badges rv">
+    <span class="badge" style="--ac:var(--bl);">▦ 12カラムグリッド</span>
+    <span class="badge" style="--ac:var(--tl);">揃え方はページ内で統一</span>
+  </div>
+  <div class="action rv"><span class="abtn" style="background:var(--bl);">⊞</span><p>ガイド／カラム機能をONにし、全要素の端をいずれかの線にスナップさせる</p></div>
+  <ul class="chips rv"><li style="color:var(--or);">整列</li><li style="color:var(--bl);">Alignment</li><li style="color:var(--tl);">グリッドシステム</li><li style="color:var(--bl);">12カラムグリッド</li><li>デザイン4原則</li></ul>
+</section>
+
+<!-- ============ CH 02 ============ -->
+<section class="slide divider" id="ch2" data-accent="orange" data-screen-label="02 Color">
+  <span class="fcoin coin lg c-or" style="top:12%;left:8%;">◑</span>
+  <span class="fcoin coin c-bl" style="bottom:18%;left:9%;">Aa</span>
+  <span class="fcoin coin lg" style="top:14%;right:8%;color:var(--tl);">◍</span>
+  <span class="fcoin coin c-tl" style="bottom:14%;right:9%;">▦</span>
+  <span class="fcoin coin sm c-or" style="bottom:8%;left:50%;transform:translateX(-50%);">09</span>
+  <h2 class="display rv"><span class="c-or">02</span> — COLOR</h2>
+  <p class="sub rv">配色：色は感覚ではなく比率と数値で決める</p>
+</section>
+
+<!-- 60-30-10 -->
+<section class="slide" data-accent="navy" data-screen-label="60-30-10 Rule">
+  <span class="coin corner cl c-or">◑</span>
+  <span class="coin corner cr c-tl">◰</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-nv">60-30-</span><span class="c-or">10</span> RULE</h2>
+    <p class="sub rv">配色の黄金比：ベース60%・メイン30%・アクセント10%</p>
+    <p class="lede rv">60-30-10ルールはウェブ配色の実用的な指針である。60%は背景のベースカラー、30%はブランドのメインカラー、10%はCTAなど最重要要素だけに使うアクセントカラー。色数を増やすほど階層が崩れるため、原則この3色＋無彩色で構成する。</p>
+  </div>
+  <div class="ratio-flow">
+    <div class="panel ratio-card rv">
+      <span class="swatch" style="background:#eceef2;"></span>
+      <span class="pct c-gray">60<small>%</small></span>
+      <h4>ベースカラー</h4>
+      <p>背景。白・#F5F5F5前後の<br>薄グレーが基本</p>
+    </div>
+    <span class="farr rv">→</span>
+    <div class="panel ratio-card rv">
+      <span class="swatch" style="background:#1e2c50;"></span>
+      <span class="pct c-nv">30<small>%</small></span>
+      <h4>メインカラー</h4>
+      <p>ブランドカラー。<br>見出し・ヘッダー・帯に</p>
+    </div>
+    <span class="farr rv">→</span>
+    <div class="panel ratio-card rv">
+      <span class="swatch" style="background:#ff6b4b;"></span>
+      <span class="pct c-or">10<small>%</small></span>
+      <h4>アクセントカラー</h4>
+      <p>CTAボタン専用。<br>他の場所では使わない</p>
+    </div>
+  </div>
+  <div class="badges rv">
+    <span class="badge" style="--ac:var(--tl);">3色 ＋ 無彩色</span>
+    <span class="badge" style="--ac:var(--yl);">アクセント色は10%だけ</span>
+  </div>
+  <div class="action rv"><span class="abtn" style="background:var(--tl);">✎</span><p>現在のサイトで使っている色を全部書き出し、3色＋無彩色まで削る</p></div>
+  <ul class="chips rv"><li>60-30-10ルール</li><li>ベースカラー</li><li>メインカラー</li><li>アクセントカラー</li><li>補色</li><li>無彩色</li></ul>
+</section>
+
+<!-- CONTRAST RATIO -->
+<section class="slide" data-accent="orange" data-screen-label="Contrast Ratio">
+  <span class="coin corner cl c-or">◐</span>
+  <span class="coin corner cr num c-or">11</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">C</span>ONTRAST <span class="c-or">R</span>ATIO</h2>
+    <p class="sub rv">コントラスト比：読めない文字は存在しないのと同じ</p>
+    <p class="lede rv">文字色と背景色の明暗差は「コントラスト比」という数値で測定でき、国際的なアクセシビリティ基準 WCAG では本文テキストで 4.5:1 以上、大きな文字で 3:1 以上が求められる。薄いグレー文字や写真への直接の文字載せは、この基準を満たさないことが多い。写真上に文字を置く場合は、半透明の黒や色を重ねるオーバーレイで背景を一段沈めるのが定石。無料のコントラストチェッカーで数値確認できる。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel rv">
+      <h3 class="tag c-or">NG</h3>
+      <div class="cgrid" style="grid-template-columns:1fr 1fr;">
+        <div class="ctile faint">薄いグレーの文字は<br>背景と同化して読めない</div>
+        <div class="ctile photo">写真の上に直接文字を<br>載せると読みにくい</div>
+      </div>
+      <p class="panel-note">コントラスト比 2:1 前後。屋外のスマホでは読めない</p>
+    </div>
+    <div class="panel rv">
+      <h3 class="tag c-tl">OK</h3>
+      <div class="cgrid" style="grid-template-columns:1fr 1fr;">
+        <div class="ctile solid">濃い文字は背景と<br>十分な差があり読みやすい</div>
+        <div class="ctile overlay">黒オーバーレイ（40%）で<br>文字がくっきり読みやすい</div>
+      </div>
+      <p class="panel-note">コントラスト比 4.5:1 以上を確保</p>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn" style="background:var(--tl);">◉</span><p>本文の文字色は <em class="hl">#555555</em> より濃く。写真に文字を載せるときは不透明度<em class="hl2">30〜50%</em>の黒オーバーレイを敷く</p></div>
+  <ul class="chips rv"><li>コントラスト比</li><li>WCAG</li><li>オーバーレイ</li><li>可読性</li></ul>
+</section>
+
+<!-- COLOR PSYCHOLOGY -->
+<section class="slide" data-accent="orange" data-screen-label="Color Psychology">
+  <span class="coin corner cl c-or">◑</span>
+  <span class="coin corner cr num c-or">12</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">C</span><span class="c-bl">O</span><span class="c-tl">L</span><span class="c-rb">O</span><span class="c-or">R</span> PSYCHOLOGY</h2>
+    <p class="sub rv">色彩心理：色相が決める「らしさ」を業種から逆算する</p>
+    <p class="lede rv">色には文化的・心理的な連想があり、業種ごとに定番のカラースキームが存在する。重要なのは「好きな色」ではなく、ターゲットに持ってほしい印象から逆算して色相を選ぶこと。さらに同じ色相でも、彩度・明度を変えると印象は大きく変わる。高彩度は元気・カジュアル、低彩度は落ち着き・高級、という対応を覚えておくとよい。</p>
+  </div>
+  <div class="grid3">
+    <div class="panel psy-card rv"><span class="swatch" style="background:#1a76e8;"></span><div><h4>青系：信頼・誠実・知性</h4><p>士業・医療・金融・IT</p></div></div>
+    <div class="panel psy-card rv"><span class="swatch" style="background:#34a853;"></span><div><h4>緑系：癒し・自然・安心</h4><p>美容・健康・環境・食品</p></div></div>
+    <div class="panel psy-card rv"><span class="swatch" style="background:#f4641d;"></span><div><h4>橙・赤系：親しみ・活気・食欲</h4><p>飲食・エンタメ・子ども向け</p></div></div>
+    <div class="panel psy-card rv"><span class="swatch" style="background:#16243f;"></span><div><h4>紺・黒系：高級・堅実・権威</h4><p>ホテル・高級ブランド・コンサル</p></div></div>
+    <div class="panel psy-card rv"><span class="swatch" style="background:#f878a8;"></span><div><h4>ピンク系：華やか・優しさ</h4><p>美容・ブライダル・ギフト</p></div></div>
+    <div class="panel psy-card rv"><span class="swatch" style="background:#7e3ff2;"></span><div><h4>紫系：個性・神秘・上質</h4><p>アート・占い・クリエイティブ</p></div></div>
+  </div>
+  <div class="action rv"><span class="abtn" style="background:var(--tl);">✎</span><p>同業の上位サイトを5つ並べて配色を<em class="hl2">観察</em>し、業界の期待値を<em style="color:var(--tl);font-style:normal;">把握</em>してから、外すか合わせるかを<em class="hl">意図的に決める</em></p></div>
+  <ul class="chips rv"><li>色彩心理</li><li>色相</li><li>彩度</li><li>明度</li><li>トーン</li></ul>
+</section>
+
+<!-- ============ CH 03 ============ -->
+<section class="slide divider" id="ch3" data-accent="teal" data-screen-label="03 Typography">
+  <span class="fcoin coin lg c-tl" style="top:9%;left:50%;transform:translateX(-50%);">Aa</span>
+  <span class="fcoin coin lg c-tl" style="bottom:14%;left:7%;">◑</span>
+  <span class="fcoin coin sm c-ink" style="bottom:8%;left:34%;">—</span>
+  <span class="fcoin coin lg c-tl" style="bottom:12%;right:7%;">◰</span>
+  <h2 class="display rv"><span class="c-tl">03</span> — <span class="c-tl">T</span>YPOGRAPHY</h2>
+  <p class="sub rv">タイポグラフィ：文字は最大の情報伝達装置</p>
+</section>
+
+<!-- FONT PAIRING -->
+<section class="slide" data-accent="teal" data-screen-label="Font Pairing">
+  <span class="coin corner cl c-or">◑</span>
+  <span class="coin corner cr num c-or">14</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">F</span>ONT <span class="c-bl">P</span>AIRING</h2>
+    <p class="sub rv">書体は2種類まで：見出し用と本文用をペアで決める</p>
+    <p class="lede rv">書体は大きくセリフ体（和文では明朝体）とサンセリフ体（和文ではゴシック体）に分かれる。明朝・セリフは上品・伝統・高級、ゴシック・サンセリフはモダン・親しみ・機能的という印象を与える。サイト全体で使う書体は見出し用と本文用の2種類までに絞るのが原則。3種類以上混ぜると統一感が崩れる。ウェイト差で階層を作るのがプロの基本手筋である。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel rv">
+      <span class="badge fp-pill" style="--ac:var(--tl);">見出し用</span>
+      <p class="fp-sample">Aa あ</p>
+      <div class="fp-divider"></div>
+      <p class="fp-note">Weight 700前後。個性と視認性を担当</p>
+    </div>
+    <div class="panel rv" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <span class="badge fp-pill" style="--ac:var(--tl);">本文用</span>
+      <p class="fp-body">デザインの基本は、情報をわかりやすく伝えることです。優れたデザインは、見た目の美しさだけでなく、読みやすさや使いやすさも兼ね備えています。フォントの選び方は、その要となる重要な要素です。適切なフォントペアリングは、情報の階層を明確にし、ユーザー体験を向上させます。</p>
+      <div>
+        <div class="fp-divider"></div>
+        <p class="fp-note">Weight 400。可読性を最優先に</p>
+      </div>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn" style="background:var(--tl);">✎</span><p>サイト内のフォントを棚卸しして<em style="color:var(--tl);font-style:normal;">2種類に統一</em>。迷ったら見出し＝太ゴシック、本文＝Noto Sans JP。強弱は<em class="hl">ウェイト差（400↔700）</em>で作る</p></div>
+  <ul class="chips rv"><li>セリフ</li><li>サンセリフ</li><li>明朝体</li><li>ゴシック体</li><li>フォントペアリング</li><li>ウェイト</li></ul>
+</section>
+
+<!-- TYPE SCALE -->
+<section class="slide" data-accent="teal" data-screen-label="Type Scale & Line Height">
+  <span class="coin corner cl c-or">◑</span>
+  <span class="coin corner cr num c-or">15</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">TYPE</span> SCALE &amp; <span class="c-bl">LINE</span> HEIGHT</h2>
+    <p class="sub rv">タイプスケールと行間：サイズの階層と読みやすさを数値で作る</p>
+    <p class="lede rv">文字サイズの階層はタイプスケールと呼ばれ、一定の比率で段階を作ると美しくまとまる。例：本文16px → 小見出し24px → 大見出し40px。見出しと本文のサイズ差はジャンプ率と呼ばれ、高いほどダイナミックで若々しく、低いほど落ち着いた印象になる。行間は本文で1.5〜1.8倍、大きな見出しでは1.2〜1.4に詰める。1行の長さは全角35〜40文字以内が読みやすさの目安。</p>
+  </div>
+  <div class="tsstack">
+    <div class="tsrow rv">
+      <span class="tstag c-or" style="font-size:46px;">H1</span>
+      <div><h4>大見出し：40px前後・行間1.2〜1.3 ／ ページに1つ</h4><p>インパクトと方向性を示す、最も重要な見出し</p></div>
+      <div class="tsspec"><b style="font-size:30px;">Aa</b><br>40px ・ LH 1.2〜1.3</div>
+    </div>
+    <div class="tsrow rv">
+      <span class="tstag c-bl" style="font-size:36px;">H2</span>
+      <div><h4>小見出し：24〜28px・行間1.4</h4><p>セクションのトピックを示し、情報を整理する</p></div>
+      <div class="tsspec"><b style="font-size:23px;">Aa</b><br>24〜28px ・ LH 1.4</div>
+    </div>
+    <div class="tsrow rv">
+      <span class="tstag c-tl" style="font-size:28px;">P</span>
+      <div><h4>本文：16px・行間1.7 ／ 1行は全角40字まで</h4><p>情報の中心となる本文。可読性を最優先に設計する</p></div>
+      <div class="tsspec"><b style="font-size:17px;">Aa</b><br>16px ・ LH 1.7</div>
+    </div>
+    <div class="tsrow rv">
+      <span class="tstag c-gray" style="font-size:22px;">S</span>
+      <div><h4>注釈：12〜13px・グレー</h4><p>補足情報や注釈など、従属的な情報に使用する</p></div>
+      <div class="tsspec"><b style="font-size:13px;">Aa</b><br>12〜13px ・ Gray</div>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn" style="background:var(--tl);">→</span><p>スケール比を1つ決め<em style="color:var(--tl);font-style:normal;">（推奨1.25）</em>、全ページの文字サイズをその数列上の値だけに制限する</p></div>
+  <ul class="chips rv"><li>タイプスケール</li><li>モジュラースケール</li><li>ジャンプ率</li><li>line-height</li><li>行長</li></ul>
+</section>
+
+<!-- ============ CH 04 ============ -->
+<section class="slide divider" id="ch4" data-accent="blue" data-screen-label="04 Imagery">
+  <span class="fcoin coin lg c-bl" style="top:11%;left:8%;">◑</span>
+  <span class="fcoin coin lg c-bl" style="top:13%;right:8%;">◰</span>
+  <span class="fcoin coin sm c-ink" style="bottom:16%;left:6%;">—</span>
+  <span class="fcoin coin lg c-tl" style="bottom:11%;right:8%;">▦</span>
+  <h2 class="display rv"><span class="c-bl">04</span> — <span class="c-bl">I</span>MAGERY</h2>
+  <p class="sub rv">写真とビジュアル：印象の8割を支配する要素</p>
+</section>
+
+<!-- TONE & MANNER -->
+<section class="slide" data-accent="orange" data-screen-label="Tone & Manner">
+  <span class="coin corner cl c-or">◑</span>
+  <span class="coin corner cr num c-or">17</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">TONE</span> &amp; <span class="c-bl">M</span>ANNER</h2>
+    <p class="sub rv">トンマナ：写真の明るさ・色味・テイストを全ページで統一する</p>
+    <p class="lede rv">トーン＆マナーとは、サイト全体のビジュアル表現の方向性を統一するルールのこと。写真は特にトンマナへの影響が大きく、明るさ・彩度・色温度がページごとにバラつくと、個々の写真が良くても全体は素人っぽく見える。ファーストビューの主役写真はヒーローイメージと呼ばれ、第一印象をほぼ決定する。実写とイラストの混在もトンマナ崩壊の典型なので避ける。</p>
+  </div>
+  <div class="grid3">
+    <div class="panel icard rv">
+      <div class="coinrow"><span class="coin sm c-or">明</span><span class="coin sm c-gray">彩</span><span class="coin sm c-bl">温</span></div>
+      <p>明るさ・彩度・色温度を<br>全写真で揃える</p>
+    </div>
+    <div class="panel icard rv">
+      <span class="coin c-tl">写</span>
+      <p>「いかにも素材」なストックフォトを避け、<br>撮影トーンの近い写真だけ選ぶ</p>
+    </div>
+    <div class="panel icard rv">
+      <span class="coin c-bl">⧉</span>
+      <p>実写とイラストを<br>同一ページに混在させない</p>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn">→</span><p>全ページの写真をサムネイルで一覧表示し、浮いている1枚を差し替える。これを繰り返すだけでトンマナは揃う</p></div>
+  <ul class="chips rv"><li>トーン＆マナー</li><li>ヒーローイメージ</li><li>色温度</li><li>ストックフォト</li></ul>
+</section>
+
+<!-- PHOTO SELECTION -->
+<section class="slide" data-accent="blue" data-screen-label="Photo Selection">
+  <span class="coin corner cl c-bl">◰</span>
+  <span class="coin corner cr c-tl">◉</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-bl">P</span>HOTO <span class="c-tl">S</span>ELECTION</h2>
+    <p class="sub rv">画像素材の選び方：光・色・質感・構図・焦点の5点で見る</p>
+    <p class="lede rv">良い素材選びは感覚ではなくチェック項目で決める。見るべきは5つ。①光──光源の種類と影の向き・硬さ。サイト全体で光の方向が揃うと統一感が生まれる。②色──ブランドカラーと喧嘩しない色構成か、彩度・色温度がトンマナと合うか。③質感──被写体の手触りが伝わる解像感があるか、圧縮ノイズや過剰なレタッチがないか。④構図──文字やCTAを載せる余白が確保できるか、三分割法に沿っているか。⑤焦点──主役にピントが合い、視線が伝えたい場所へ導かれるか。</p>
+  </div>
+  <div class="grid5">
+    <div class="panel icard rv"><span class="coin c-yl">光</span><p>光 — LIGHT<small>影の向き・硬さ・光源の種類。自然光は柔らかく誠実な印象。全素材で光の方向を揃える</small></p></div>
+    <div class="panel icard rv"><span class="coin c-or">色</span><p>色 — COLOR<small>ブランドカラーと調和するか。彩度・色温度がページのトンマナから浮いていないか</small></p></div>
+    <div class="panel icard rv"><span class="coin c-tl">質</span><p>質感 — TEXTURE<small>手触りが伝わる解像感があるか。圧縮ノイズ・過剰なレタッチは安っぽさの原因</small></p></div>
+    <div class="panel icard rv"><span class="coin c-bl">構</span><p>構図 — COMPOSITION<small>文字とCTAを置ける余白があるか。三分割法と被写体の視線の方向を確認する</small></p></div>
+    <div class="panel icard rv"><span class="coin c-pu">焦</span><p>焦点 — FOCUS<small>主役にピントが合い、視線が主役→コピーへ自然に流れるか。ボケの量も統一する</small></p></div>
+  </div>
+  <div class="action rv"><span class="abtn">✎</span><p>候補画像を並べて<em class="hl">5項目を○×採点</em>し、1つでも×が付いた素材は採用しない</p></div>
+  <ul class="chips rv"><li>自然光</li><li>色温度</li><li>解像感</li><li>三分割法</li><li>被写界深度</li><li>フォーカルポイント</li></ul>
+</section>
+
+<!-- COMPOSITION & PERFORMANCE -->
+<section class="slide" data-accent="orange" data-screen-label="Composition & Performance">
+  <span class="coin corner cl c-or">⅓</span>
+  <span class="coin corner cr num c-or">18</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">COMPOSITION</span> &amp; <span class="c-tl">PE</span>RFORMANCE</h2>
+    <p class="sub rv">構図と軽量化：三分割法で配置し、WebPで軽くする</p>
+    <p class="lede rv">写真の構図には三分割法という基本がある。画面を縦横3分割した交点に被写体を置くと安定して見え、トリミングの指針にもなる。人物写真では、人物の視線の先にテキストやCTAを置くと視線誘導の効果が生まれる。またレスポンシブでは画像の切り抜き位置が変わるため、被写体の中心フォーカルポイントを意識して設定する。画像は長辺2000px以下にリサイズし、WebPなどの軽量フォーマットで書き出す。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel rv">
+      <h3 class="tag c-or">COMPOSITION</h3>
+      <div class="photo-mock">
+        <div class="thirds"></div>
+        <span class="fpoint" style="left:33.3%;top:33.3%;"></span>
+        <span class="fpoint" style="left:33.3%;top:66.6%;"></span>
+        <div class="cta-chip">
+          <div class="bar thin"></div><div class="bar thin" style="width:70px;"></div><div class="bar thin" style="width:80px;"></div>
+          <div class="pillbtn" style="margin-top:6px;">CTA</div>
+        </div>
+      </div>
+      <p class="panel-note">三分割法の交点に主役を置く ／ 人物の視線の先に文字を置く</p>
+    </div>
+    <div class="panel rv">
+      <h3 class="tag c-tl">PERFORMANCE</h3>
+      <div class="perf-flow" style="min-height:0;padding:10px 0;">
+        <div class="filechip"><span class="ftag">JPG</span><div class="fph"></div><div class="fsize">2.8MB</div></div>
+        <span style="color:var(--tl);font-size:22px;letter-spacing:2px;">···→</span>
+        <div class="filechip webp"><span class="ftag">WEBP</span><div class="fph"></div><div class="fsize">420KB</div></div>
+        <div class="ring"><i>-85%<small>軽量化</small></i></div>
+      </div>
+      <p class="panel-note">長辺2000px以下・WebP形式・1枚500KB以下が目安</p>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn" style="background:var(--tl);">✎</span><p>アップ済み画像のファイルサイズを確認し、1MBを超えるものは<em style="color:var(--tl);font-style:normal;">リサイズ</em>＆<em class="hl">WebP変換</em>する</p></div>
+  <ul class="chips rv"><li>三分割法</li><li>フォーカルポイント</li><li>トリミング</li><li>WebP</li><li>画像圧縮</li></ul>
+</section>
+
+<!-- ============ CH 05 ============ -->
+<section class="slide divider" id="ch5" data-accent="royal" data-screen-label="05 Navigation & CTA">
+  <span class="fcoin coin lg c-rb" style="top:13%;left:8%;">➤</span>
+  <span class="fcoin coin lg c-rb" style="top:13%;right:8%;">▤</span>
+  <span class="fcoin coin sm c-rb" style="bottom:16%;left:9%;">✦</span>
+  <span class="fcoin coin sm c-ink" style="bottom:14%;right:9%;">—</span>
+  <h2 class="display rv"><span class="c-rb">05</span> — <span class="c-rb">N</span>AVIGATION &amp; <span class="c-rb">C</span>TA</h2>
+  <p class="sub rv">ナビゲーションとCTA：迷わせず、行動させる</p>
+</section>
+
+<!-- HICK'S LAW -->
+<section class="slide" data-accent="orange" data-screen-label="Hick's Law">
+  <span class="coin corner cl c-or">◑</span>
+  <span class="coin corner cr num c-or">20</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-or">HICK&#8217;S</span> LAW</h2>
+    <p class="sub rv">ヒックの法則：選択肢が増えるほど、人は決められなくなる</p>
+    <p class="lede rv">ヒックの法則は、選択肢の数が増えるほど意思決定にかかる時間が長くなるというUXの基本法則である。サイト上部の主要メニューの項目数は5〜7個が上限の目安。メニューの文言は業界用語やカタカナの抽象語ではなく、ユーザーの言葉で書く。階層が深いサイトでは、現在地を示すパンくずリストが迷子防止に有効である。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel rv">
+      <h3 class="tag c-or">NG</h3>
+      <div class="mock">
+        <div class="navmock ng"><span class="logo"></span><span>ホーム</span><span>サービス</span><span>製品情報</span><span>ソリューション</span><span>導入事例</span><span>お知らせ</span><span>企業情報</span><span>採用情報</span><span>パートナー</span><span>サポート</span><span>お問い合わせ</span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:10px;">
+          <div class="ph" style="min-height:70px;"></div>
+          <div><div class="bar" style="margin-bottom:8px;"></div><div class="bar thin" style="margin-bottom:8px;"></div><div class="bar thin" style="width:70%;margin-bottom:10px;"></div><div class="pillbtn" style="background:#cfd5df;"></div></div>
+        </div>
+      </div>
+      <p class="panel-note">選択肢過多 ＝ 認知負荷が上がり、離脱を招く</p>
+    </div>
+    <div class="panel rv">
+      <h3 class="tag c-tl">OK</h3>
+      <div class="mock">
+        <div class="navmock ok"><span class="logo"></span><span>サービス</span><span>事例</span><span>料金</span><span>会社情報</span><span>お問い合わせ</span></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:10px;">
+          <div class="ph" style="min-height:70px;"></div>
+          <div><div class="bar" style="margin-bottom:8px;"></div><div class="bar thin" style="margin-bottom:8px;"></div><div class="bar thin" style="width:70%;margin-bottom:10px;"></div><div class="pillbtn" style="background:#aeb6c4;"></div></div>
+        </div>
+      </div>
+      <p class="panel-note">5〜7項目 ＋ 分かりやすい日本語ラベル</p>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn">→</span><p>メニューを書き出し、<em class="hl2">統合・削除</em>して<em style="color:var(--tl);font-style:normal;">7個以内</em>に。優先度の低い項目は<em class="hl">フッターナビ</em>へ移動する</p></div>
+  <ul class="chips rv"><li>ヒックの法則</li><li>グローバルナビゲーション</li><li>パンくずリスト</li><li>ラベリング</li></ul>
+</section>
+
+<!-- CTA & AFFORDANCE -->
+<section class="slide" data-accent="royal" data-screen-label="CTA & Affordance">
+  <span class="coin corner cl c-rb">◑</span>
+  <span class="coin corner cr num c-rb">21</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-rb">CTA</span> &amp; AFFORDANCE</h2>
+    <p class="sub rv">CTAとアフォーダンス：『押せそうな見た目』が行動を生む</p>
+    <p class="lede rv">CTA（Call To Action）とは、問い合わせ・購入・登録などユーザーに取ってほしい行動を促すボタンや文言のこと。1ページのCTAは原則1種類に絞ると成果が上がりやすい。ボタンは塗りつぶし・角丸・余白・影・アクセントカラーで『押せる感』を作る。文言は『送信』より『無料で相談する』のように、動詞＋ベネフィットが効く。</p>
+  </div>
+  <div class="ctademo rv">
+    <button class="ctabtn" type="button">無料で相談する</button>
+    <span class="cursor">➤</span>
+  </div>
+  <div class="grid3">
+    <div class="panel minicard rv">
+      <span class="ncoin">1</span>
+      <div class="mock"><div class="dotmenu"><i></i><i></i><i></i></div>
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px;align-items:center;">
+          <div class="ph" style="min-height:52px;"></div>
+          <div><div class="bar thin" style="margin-bottom:6px;"></div><div class="pillbtn" style="background:var(--rb);"></div></div>
+        </div>
+      </div>
+      <p>ファーストビュー内に必ず1つ置く</p>
+    </div>
+    <div class="panel minicard rv">
+      <span class="ncoin">2</span>
+      <div class="mock">
+        <div class="bar" style="margin-bottom:6px;"></div><div class="bar thin" style="margin-bottom:6px;"></div><div class="bar thin" style="width:80%;margin-bottom:12px;"></div>
+        <div class="bar" style="margin-bottom:6px;width:90%;"></div><div class="bar thin" style="margin-bottom:12px;"></div>
+        <div class="pillbtn" style="background:var(--rb);width:84px;"></div>
+      </div>
+      <p>各セクションの終わり（視線の終点）で繰り返す</p>
+    </div>
+    <div class="panel minicard rv">
+      <span class="ncoin">3</span>
+      <div class="mock" style="display:flex;flex-direction:column;gap:10px;align-items:center;padding:18px;">
+        <div style="display:flex;gap:10px;"><span class="pillbtn" style="background:var(--rb);width:80px;height:18px;"></span><span class="pillbtn" style="background:transparent;border:1.5px solid var(--rb);width:80px;height:18px;"></span></div>
+        <div style="display:flex;gap:8px;"><i style="width:16px;height:16px;border-radius:50%;background:var(--rb);"></i><i style="width:16px;height:16px;border-radius:50%;background:#dfe3ea;"></i><i style="width:16px;height:16px;border-radius:50%;background:#c4cad4;"></i><i style="width:16px;height:16px;border-radius:50%;border:1px solid #c4cad4;"></i></div>
+      </div>
+      <p>色はCTA専用のアクセントカラーを使い、他では使わない</p>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn">✎</span><p>CTAの文言を<em class="hl">『動詞＋ベネフィット』</em>に書き換える（例：資料請求→<em class="hl">『3分でわかる資料を受け取る』</em>）</p></div>
+  <ul class="chips rv"><li>CTA（Call To Action）</li><li>アフォーダンス</li><li>シグニファイア</li><li>マイクロコピー</li><li>フィッツの法則</li><li>CV</li></ul>
+</section>
+
+<!-- TRUST DESIGN -->
+<section class="slide" data-accent="royal" data-screen-label="Trust Design">
+  <span class="coin corner cl c-rb">◈</span>
+  <span class="coin corner cr num c-rb">22</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-rb">TRUST</span> DESIGN</h2>
+    <p class="sub rv">信頼の設計：安心材料がなければ、デザインが良くても行動されない</p>
+    <p class="lede rv">ユーザーが行動（問い合わせ・購入）をためらう最大の理由は不安である。それを解消する要素を『トラスト要素』と呼び、実績数値・お客様の声・運営者情報・SSLなどが該当する。特にお客様の声や導入実績は、社会的証明（ソーシャルプルーフ）として強力に働く。またフォームは入力項目が増えるほど完了率が下がるため、必須項目は最小限に絞る。安心材料はCTAの直前に置くと最も効く。</p>
+  </div>
+  <div class="grid2x2">
+    <div class="panel trust-card rv"><span class="ncoin">01</span><span class="coin sm c-rb">▮</span><p>実績を数値で<small>（導入数・継続率・受賞歴）</small></p></div>
+    <div class="panel trust-card rv"><span class="ncoin">02</span><span class="coin sm c-rb">人</span><p>お客様の声は顔写真・実名付きで<small>（社会的証明）</small></p></div>
+    <div class="panel trust-card rv"><span class="ncoin">03</span><span class="coin sm c-rb">✓</span><p>運営者情報・所在地・プライバシーポリシーを明記</p></div>
+    <div class="panel trust-card rv"><span class="ncoin">04</span><span class="coin sm c-rb">≔</span><p>フォームの必須項目は5つ以内に</p></div>
+  </div>
+  <div class="action rv"><span class="abtn">→</span><p>CTAボタンの直前に、最も強い<em class="hl">実績</em>か<em class="hl2">お客様の声</em>を1つ配置する</p></div>
+  <ul class="chips rv"><li>ソーシャルプルーフ</li><li>トラスト要素</li><li>EFO</li><li>入力フォーム最適化</li></ul>
+</section>
+
+<!-- ============ CH 06 ============ -->
+<section class="slide divider" id="ch6" data-accent="pink" data-screen-label="06 Mobile">
+  <span class="fcoin coin lg c-pk" style="top:13%;left:8%;">▯</span>
+  <span class="fcoin coin sm c-pk mid" style="top:48%;left:5%;">✦</span>
+  <span class="fcoin coin lg c-pk" style="bottom:14%;left:10%;">☟</span>
+  <span class="fcoin coin lg c-pk mid" style="top:40%;right:7%;">▤</span>
+  <span class="fcoin coin sm c-pk" style="bottom:12%;right:9%;">☰</span>
+  <h2 class="display rv"><span class="c-pk">06</span> — <span class="c-pk">M</span>OBILE</h2>
+  <p class="sub rv">モバイル対応：閲覧の主役はスマートフォン</p>
+</section>
+
+<!-- RESPONSIVE -->
+<section class="slide" data-accent="pink" data-screen-label="Responsive & Mobile First">
+  <span class="coin corner cl c-pk">▯</span>
+  <span class="coin corner cr num c-pk">24</span>
+  <div class="shead">
+    <h2 class="display rv">RESPONSIVE &amp; <span class="c-pk">MOBILE FIRST</span></h2>
+    <p class="sub rv">レスポンシブとモバイルファースト：スマホ表示を基準に設計する</p>
+    <p class="lede rv">画面幅に応じてレイアウトが自動調整される仕組みを『レスポンシブデザイン』と呼ぶが、自動変換に任せるだけでは崩れが起きる。ウェブ閲覧の過半はモバイル経由であり、検索評価もモバイル表示を基準とする。したがって『PCで作ってからスマホを直す』のではなく、スマホ表示を基準に考える『モバイルファースト』が原則。タップ操作の対象は44×44px以上を確保するのが標準ガイドライン。実機確認と、親指だけで主要操作が完結するかの検証が重要である。</p>
+  </div>
+  <div class="grid-resp">
+    <div class="panel rv">
+      <div class="devices">
+        <div class="screen">
+          <div class="mock">
+            <div class="navmock" style="margin-bottom:6px;"><span class="logo"></span><span></span></div>
+            <div class="ph" style="min-height:34px;margin-bottom:6px;"></div>
+            <div class="bar thin" style="margin-bottom:4px;"></div><div class="bar thin" style="width:80%;"></div>
+          </div>
+          <div class="devlabel"><b>DESKTOP</b><span>1200px〜</span></div>
+        </div>
+        <span class="devarr">···→</span>
+        <div class="phone">
+          <div class="navmock" style="margin-bottom:6px;border:none;padding:0;"><span style="font-size:11px;color:#2a3240;">☰</span><span class="pillbtn" style="background:var(--pk);width:30px;height:10px;margin-left:auto;"></span></div>
+          <div class="ph" style="min-height:48px;margin-bottom:6px;"></div>
+          <div class="bar thin" style="margin-bottom:4px;"></div><div class="bar thin" style="width:75%;margin-bottom:8px;"></div>
+          <div class="pillbtn" style="background:var(--pk);width:100%;height:14px;"></div>
+          <div class="devlabel" style="margin-top:8px;"></div>
+        </div>
+        <span class="devarr">···→</span>
+        <div class="screen" style="width:96px;">
+          <div class="mock">
+            <div class="ph" style="min-height:30px;margin-bottom:6px;"></div>
+            <div class="bar thin" style="margin-bottom:4px;"></div><div class="bar thin" style="width:75%;margin-bottom:6px;"></div>
+            <div class="bar thin" style="width:60%;"></div>
+          </div>
+          <div class="devlabel"><b>MOBILE</b><span>〜375px</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="checklist">
+      <div class="check rv"><span class="ck">✓</span><p>公開前にエディタの<em class="hl">モバイルビュー</em>で全ページ確認する</p></div>
+      <div class="check rv"><span class="ck">✓</span><p>本文<em class="hl">16px</em>以上 ／ タップターゲット<em class="hl">44×44px</em>以上</p></div>
+      <div class="check rv"><span class="ck">✓</span><p>横並び要素はスマホで<em class="hl">縦積み</em>になる前提で順序を設計する</p></div>
+      <div class="check rv"><span class="ck">✓</span><p>メニューは<em class="hl">ハンバーガーメニュー</em>に集約し、CTAは<em class="hl">画面下部固定</em>も検討</p></div>
+    </div>
+  </div>
+  <div class="action rv"><span class="abtn">→</span><p>自分のスマホで<em class="hl">実機確認</em>し、<em class="hl">親指だけで主要操作が完結</em>するかテストする</p></div>
+  <ul class="chips rv"><li>レスポンシブデザイン</li><li>モバイルファースト</li><li>タップターゲット44×44px</li><li>ハンバーガーメニュー</li><li>ブレークポイント</li></ul>
+</section>
+
+<!-- ============ CH 07 ============ -->
+<section class="slide divider" id="ch7" data-accent="purple" data-screen-label="07 Pro Finishing">
+  <span class="fcoin coin lg c-pu" style="top:14%;left:9%;">Aa</span>
+  <span class="fcoin coin lg c-pu mid" style="top:40%;left:5%;">◎</span>
+  <span class="fcoin coin lg c-pu" style="bottom:16%;left:10%;">✒</span>
+  <span class="fcoin coin lg c-pu" style="top:14%;right:9%;">⬚</span>
+  <span class="fcoin coin lg c-pu mid" style="top:46%;right:5%;">Tt</span>
+  <span class="fcoin coin lg c-pu" style="bottom:16%;right:10%;">▦</span>
+  <span class="fcoin coin sm c-pu" style="bottom:7%;left:50%;transform:translateX(-50%);">✦</span>
+  <h2 class="display rv"><span class="c-pu">07 — PRO</span> FINISHING</h2>
+  <p class="sub rv">微調整の技術：プロと素人の差は、最後の1文字・1pxに出る</p>
+  <p class="lede rv">ここまでの原則で「整ったサイト」になる。ここからは、それを「プロの仕事」に変える仕上げの工程──文字詰め、視覚調整、影と角丸の設計、モーション──を扱う。</p>
+</section>
+
+<!-- KERNING & TRACKING -->
+<section class="slide" data-accent="purple" data-screen-label="Kerning & Tracking">
+  <span class="coin corner cl c-pu">VA</span>
+  <span class="coin corner cr num c-or">26</span>
+  <div class="shead">
+    <h2 class="display rv"><span class="c-pu">KERNING &amp;</span> TRACKING</h2>
+    <p class="sub rv">カーニングとトラッキング：文字間を『均等』ではなく『均等に見える』ように詰める</p>
+    <p class="lede rv">文字間調整には2種類ある。文字列全体の間隔を一律に調整する「トラッキング」と、特定の2文字の間だけを個別に調整する「カーニング」である。和文では字面の小さい字や、かぎ括弧・句読点などの約物の前後に余分なアキが生まれやすい。本文はベタ組み〜＋0.05emで十分だが、見出しは1文字ずつ目視でカーニングするのがプロの作法。欧文の大文字見出しは逆に＋0.05〜0.1em広げると上品になる。重要なのは「数学的に均等」ではなく「均等に見える」こと。</p>
+  </div>
+  <div class="kgrid">
+    <div class="panel rv">
+      <h3 class="tag c-or">BEFORE</h3>
+      <p class="kdemo loose">デザインの『核心』とは。</p>
+      <p class="panel-note">約物・小さい字面の前後が空いて間延びする</p>
+    </div>
+    <div class="karr rv">→</div>
+    <div class="panel rv">
+      <h3 class="tag c-pu">AFTER</h3>
+      <p class="kdemo tight">デザインの『核心』とは。</p>
+      <p class="panel-note">括弧・句読点を中心に手動で詰める（約物半角ツメ）</p>
+    </div>
+  </div>
+  <div class="kspecs">
+    <div class="panel kspec rv"><span class="coin c-pu">本</span><p><b>本文（和文）：</b>letter-spacing 0〜0.05em</p></div>
+    <div class="panel kspec rv"><span class="coin c-pu">H</span><p><b>見出し（和文）：</b>ベース0em ＋ 手動カーニング</p></div>
+    <div class="panel kspec rv"><span class="coin c-pu">A</span><p><b>欧文大文字見出し：</b>＋0.05〜0.1em</p></div>
+    <div class="panel kspec rv"><span class="coin c-pu">a¹</span><p><b>小さな注釈：</b>＋0.03em</p></div>
+  </div>
+  <div class="action rv"><span class="abtn">→</span><p>見出しを<em class="hl">200%表示</em>にして、文字間が等しく『見える』まで1ペアずつ調整。特に『』（）、。の前後を<em style="color:var(--or);font-style:normal;font-weight:700;">最優先で詰める</em></p></div>
+  <ul class="chips rv"><li>カーニング</li><li>トラッキング</li><li>letter-spacing</li><li>仮想ボディ</li><li>字面</li><li>約物</li><li>ベタ組み</li><li>ツメ組み</li></ul>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section class="slide divider" id="end" data-accent="purple" data-screen-label="God Is in the Details">
+  <span class="fcoin coin c-bl" style="top:7%;left:50%;transform:translateX(-50%);">Aa</span>
+  <span class="fcoin coin sm c-pu" style="top:8%;right:6%;">37</span>
+  <h2 class="display rv"><span class="c-pu">GOD IS</span> IN THE DETAILS</h2>
+  <p class="sub rv">神は細部に宿る──原則で骨格を作り、微調整で命を吹き込む</p>
+  <p class="lede rv">本資料で扱った内容は2層に分かれる。第1層は誰が使っても再現できる「原則」──ゲシュタルト原則、視線誘導、60-30-10、タイプスケール、ヒックの法則、フィッツの法則。第2層はプロの仕上げである「微調整」──カーニング、助詞ツメ、視覚調整、8ptグリッド、エレベーション設計、入れ子半径、モーション規律。原則がレイアウトの骨格を保証し、微調整が「なぜか上質に見える」最後の差を作る。迷ったときは感覚に頼らず、原則と数値に立ち返ること。</p>
+  <div class="coin-strip rv">
+    <span class="coin" style="background:#f87a6a;">✦</span>
+    <span class="coin" style="background:#f5a338;">◎</span>
+    <span class="coin" style="background:#3ecf9e;">❧</span>
+    <span class="coin" style="background:#4d8df6;">≈</span>
+    <span class="coin" style="background:#6e6af2;">⠿</span>
+    <span class="coin" style="background:#e864ad;">♡</span>
+    <span class="coin" style="background:#8a4df2;">✧</span>
+  </div>
+</section>
+
+</main>
+
+<footer>Web Design Basics → Pro</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
